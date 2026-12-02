@@ -131,8 +131,6 @@ Supported team identifiers and their normal seasonal usage:
 | `Freshman` | Active | Active |
 | `Frosh/Soph` | Inactive | Active |
 
-Use `Freshman` (singular) in Google Sheets and the URL query parameter,
-even though the Wix navigation and homepage use `Freshmen` (plural).
 Frosh/Soph is the optional fourth team.
 
 #### Order
@@ -269,7 +267,7 @@ to the Rosters application code.
 7. Preview Wix on desktop and mobile, publish the changes, and verify
    the public navigation, homepage links, rosters, and schedule.
 
-For a typical three-team season, show Varsity, JV, and Freshmen in Wix
+For a typical three-team season, show Varsity, JV, and Freshman in Wix
 and hide Frosh/Soph. For a four-team season, show all four teams.
 
 Hiding a Wix page from the menu does not make it private or prevent
