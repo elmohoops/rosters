@@ -7,6 +7,14 @@ The application is hosted with GitHub Pages and embedded into the main
 ELMO Hoops Wix website. Player rosters, coaching staffs, team
 information, and the current season are maintained in Google Sheets.
 
+## Website Maintenance Guide
+
+For routine website maintenance, annual season rollover, and coordinated
+changes across Wix, Google Sheets, and Google Calendar, start with the
+[Website Maintenance Guide](https://github.com/elmohoops/.github/blob/main/docs/WEBSITE_MAINTENANCE.md).
+
+This README focuses on the Rosters application.
+
 ## Live Sites
 
 Main website:
@@ -114,12 +122,18 @@ Identifies the team.
 
 Team names must match the values expected by the website.
 
-Current team names include:
+Supported team identifiers and their normal seasonal usage:
 
--   Varsity
--   Junior Varsity
--   Frosh/Soph
--   Freshman
+| Team identifier | Three-team season | Four-team season |
+| --- | --- | --- |
+| `Varsity` | Active | Active |
+| `Junior Varsity` | Active | Active |
+| `Freshman` | Active | Active |
+| `Frosh/Soph` | Inactive | Active |
+
+Use `Freshman` (singular) in Google Sheets and the URL query parameter,
+even though the Wix navigation and homepage use `Freshmen` (plural).
+Frosh/Soph is the optional fourth team.
 
 #### Order
 
@@ -221,14 +235,50 @@ To prepare for a new basketball season:
 
 1.  Add the new season's players to the `Rosters` tab.
 2.  Add the new season's coaches to the `Coaches` tab.
-3.  Verify team names and Order values.
+3.  Confirm which teams are active for the season and verify team names
+    and Order values.
 4.  Update `CurrentSeason` in the `Configuration` tab.
-5.  Verify each team page on the website.
+5.  Verify each active team page on the website and review the Wix
+    navigation and homepage links.
 
 There is normally no need to delete the previous season's information.
 
 There is normally no need to modify GitHub code when starting a new
 season.
+
+## Managing Active Teams
+
+The Rosters application supports all four team identifiers. Switching
+between a three-team and four-team season normally requires no changes
+to the Rosters application code.
+
+1. Confirm the active teams with the basketball program.
+2. In the `Rosters` and `Coaches` tabs, add or correct records for the
+   current season using the exact team identifiers above. Do not change
+   historical records or reassign players unless their team assignment
+   is actually changing.
+3. Verify each active team's roster and coaching staff directly through
+   its GitHub Pages URL.
+4. In Wix Pages & Menu, show the active team pages and hide inactive
+   team pages. Preserve all four pages and their iframe URLs for future
+   seasons.
+5. Update the Team Rosters card on the homepage, including both the
+   displayed team names and their hyperlinks.
+6. Coordinate the corresponding Google Calendar and Schedule DEV/PROD
+   configuration changes using the maintenance guide.
+7. Preview Wix on desktop and mobile, publish the changes, and verify
+   the public navigation, homepage links, rosters, and schedule.
+
+For a typical three-team season, show Varsity, JV, and Freshmen in Wix
+and hide Frosh/Soph. For a four-team season, show all four teams.
+
+Hiding a Wix page from the menu does not make it private or prevent
+access through a direct URL. Do not use menu visibility as an access
+control mechanism.
+
+See [Managing Active Teams in the Website Maintenance Guide](https://github.com/elmohoops/.github/blob/main/docs/WEBSITE_MAINTENANCE.md)
+for the coordinated website-wide procedure. The Schedule repository
+README covers the calendar configuration separately.
 
 ## Google Sheets Integration
 
@@ -417,6 +467,9 @@ Manager has access to:
 -   ELMO Hoops GitHub organization
 -   ELMO Hoops Google account and roster spreadsheet
 -   Any other program accounts required to maintain the website
+
+Review the [Website Maintenance Guide](https://github.com/elmohoops/.github/blob/main/docs/WEBSITE_MAINTENANCE.md) with the incoming
+Website Manager as part of the handoff.
 
 ## Related Applications
 
